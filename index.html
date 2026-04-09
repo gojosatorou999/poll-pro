@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PollPro - Simple & Beautiful Polling</title>
+    <meta name="description" content="A simple, elegant polling system for easy audience feedback and real-time results." />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Create Poll View -->
+      <main id="create-poll-view" class="glass-card">
+        <center><div class="badge">Create a Poll</div></center>
+        <h1>Define your Poll</h1>
+        <div class="poll-creation">
+          <div class="input-group">
+            <label for="poll-question">Poll Question</label>
+            <input type="text" id="poll-question" placeholder="e.g. What is your favorite programming language?" />
+          </div>
+          <div class="input-group">
+            <label>Options</label>
+            <div id="options-container" class="options-list">
+              <!-- Options populated by JS -->
+            </div>
+          </div>
+          <button id="add-option-btn" class="button secondary-button">+ Add Option</button>
+          <button id="create-poll-btn" class="button">Create Poll</button>
+        </div>
+      </main>
+
+      <!-- Vote on Poll View -->
+      <main id="voting-view" class="glass-card hidden">
+        <center><div class="badge">Current Poll</div></center>
+        <h1 id="view-question-text">Poll Question</h1>
+        <form id="poll-form">
+          <div id="poll-options-list" class="options-list">
+            <!-- Options populated by JS -->
+          </div>
+          <button type="submit" class="button">Submit Vote</button>
+          <button type="button" id="show-results-btn" class="button secondary-button">Skip to Results</button>
+        </form>
+      </main>
+
+      <!-- Poll Results View -->
+      <main id="results-view" class="glass-card hidden">
+        <div class="results-header">
+          <div>
+            <div class="badge">Live Results</div>
+            <h1 id="results-question-text" style="text-align: left; font-size: 2rem; margin-top: 0.5rem;">Poll Results</h1>
+          </div>
+          <div class="total-votes">
+            Total Votes: <span id="total-vote-count">0</span>
+          </div>
+        </div>
+        <div id="results-options-list" class="options-list">
+          <!-- Results populated by JS -->
+        </div>
+        <button id="reset-btn" class="button secondary-button">Create New Poll</button>
+        <div class="vote-info">
+          Tracked by Local ID & Simulation
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
